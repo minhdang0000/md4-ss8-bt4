@@ -24,3 +24,13 @@ eureka:
     fetch-registry: true
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
+
+
+resilience4j:
+  ratelimiter:
+    instances:
+      searchDoctorLimit:
+        limit-for-period: 5
+        limit-refresh-period: 10s
+        timeout-duration: 0

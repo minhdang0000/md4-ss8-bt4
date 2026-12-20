@@ -20,6 +20,15 @@ public class DoctorService {
                 .toList();
     }
 
+    public List<DoctorResponse> searchDoctors(String name) {
+        String keyword = name == null ? "" : name.trim().toLowerCase();
+        return doctorRepository.findAll()
+                .stream()
+                .filter(doctor -> doctor.getName() != null && doctor.getName().toLowerCase().contains(keyword))
+                .map(this::toDoctorResponse)
+                .toList();
+    }
+
     public Doctor createDoctor(DoctorRequest request){
         Doctor createdDoctor = Doctor.builder()
                 .name(request.getName())
