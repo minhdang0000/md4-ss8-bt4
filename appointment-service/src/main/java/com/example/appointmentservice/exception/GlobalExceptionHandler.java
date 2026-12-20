@@ -14,4 +14,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponseError> handleDoctorFallback(DoctorServiceFallbackException ex) {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getApiResponseError());
     }
+
+    @ExceptionHandler(PatientServiceFallbackException.class)
+    public ResponseEntity<ApiResponseError> handlePatientFallback(PatientServiceFallbackException ex) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getApiResponseError());
+    }
 }

@@ -17,8 +17,10 @@ public class AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final RestClient.Builder restClientBuilder;
     private final DoctorClientService doctorClientService;
+    private final PatientClientService patientClientService;
 
     public Appointment createAppointment(AppointmentRequest request) {
+        patientClientService.validatePatientExists(request.getPatientId());
         doctorClientService.validateDoctorExists(request.getDoctorId());
         AppointmentStatus appointmentStatus;
         if (request.getStatus() != null) {
